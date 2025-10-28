@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Ceviches of the Rumiñahui</title>
+  <link rel="icon" type="image/png" href="images/lcr.jpeg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🍽️ Ceviches of the Rumiñahui</div>
+    <nav id="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html" class="active">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+    </nav>
+  </header>
+
+  <section class="menu">
+    <h1>Our Menu</h1>
+        <div class="menu-items">
+        <div class="item">
+            <img src="images/IMG_3948.jpg" alt="Breaded Shrimp">
+            <h3>Breaded Shrimp</h3>
+            <p>$13.99</p>
+        </div>
+
+        <div class="item">
+            <img src="images/IMG_3951.jpg" alt="Fish Stew">
+            <h3>Fish Stew</h3>
+            <p>$15.50</p>
+        </div>
+
+        <div class="item">
+            <img src="images/IMG_3950.jpg" alt="Sailor Rice">
+            <h3>Sailor Rice</h3>
+            <p>$14.99</p>
+        </div>
+
+        <div class="item">
+            <img src="images/IMG_3952.jpg" alt="Sea Soup">
+            <h3>Sea Soup</h3>
+            <p>$11.99</p>
+        </div>
+
+        <div class="item">
+            <img src="images/IMG_3953.jpg" alt="Kids Meal (Shrimp)">
+            <h3>Kids Meal (Shrimp)</h3>
+            <p>$6.50</p>
+        </div>
+        </div>
+
+  </section>
+
+
+    <section class="cart">
+    <h2>Your Cart</h2>
+    <ul id="cart-items"></ul>
+    <p id="cart-total">Total: $0.00</p>
+    <button onclick="clearCart()">Clear Cart</button>
+    <button class="continue-btn">Continue to Payment</button>
+    </section>
+
+
+    <script>
+    const cart = [];
+
+    function addToCart(name, price) {
+        const existing = cart.find(item => item.name === name);
+        if (existing) {
+        existing.quantity += 1;
+        } else {
+        cart.push({ name, price, quantity: 1 });
+        }
+        renderCart();
+    }
+
+    function removeFromCart(name) {
+        const index = cart.findIndex(item => item.name === name);
+        if (index > -1) {
+        cart.splice(index, 1);
+        }
+        renderCart();
+    }
+
+    function clearCart() {
+        cart.length = 0;
+        renderCart();
+    }
+
+    function renderCart() {
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        cartItems.innerHTML = '';
+        let total = 0;
+
+        cart.forEach(item => {
+        total += item.price * item.quantity;
+        const li = document.createElement('li');
+        li.innerHTML = `${item.name} x${item.quantity} - $${(item.price * item.quantity).toFixed(2)} 
+                        <button onclick="removeFromCart('${item.name}')">Remove</button>`;
+        cartItems.appendChild(li);
+        });
+
+        cartTotal.textContent = `Total: $${total.toFixed(2)}`;
+    }
+
+    document.querySelectorAll('.item').forEach(item => {
+        item.addEventListener('click', () => {
+        const name = item.querySelector('h3').textContent;
+        const price = parseFloat(item.querySelector('p').textContent.replace('$',''));
+        addToCart(name, price);
+        });
+    });
+    </script>
+
+
+  <footer>
+    <p>Follow us on:
+      <a href="https://www.facebook.com/LosCebichesdelaRuminahui.ec/?locale=es_LA">Facebook</a> | <a href="https://www.instagram.com/loscebichesdelaruminahui/?hl=es">Instagram</a>
+    </p>
+    <p>Open daily: 11AM – 10PM</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
